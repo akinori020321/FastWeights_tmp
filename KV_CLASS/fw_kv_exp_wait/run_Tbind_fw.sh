@@ -38,12 +38,14 @@ S_LIST=${S_LIST:-"1"}
 # ==========================================
 # Sweep 対象
 # ==========================================
-T_BIND_LIST=${T_BIND_LIST:-"2 4 6 8 10 12 15 18"}
+T_BIND_LIST=${T_BIND_LIST:-"2 6 8 10 12 15 18"}
+# T_BIND_LIST=${T_BIND_LIST:-"4"}
 FW_LIST=${FW_LIST:-"1"}
 DELTA_WAIT=2
 SIGMA=0.00
 BETA=${BETA:-1.0}
-SEEDS=${SEEDS:-"0"}
+# SEEDS=${SEEDS:-"6 7 8 9"}
+SEEDS=${SEEDS:-"3 4"}
 
 # ==========================================
 # 実行環境
@@ -54,7 +56,7 @@ PYTHON_BIN=${PYTHON_BIN:-python3}
 # ==========================================
 # 出力ディレクトリ
 # ==========================================
-OUT_DIR=${OUT_DIR:-"results_Tbind_${CORE_TYPE}"}
+OUT_DIR=${OUT_DIR:-"results_Tbind_${CORE_TYPE}_SEED"}
 
 if [[ -d "${OUT_DIR}" ]]; then
   BACKUP="${OUT_DIR}_backup_$(date +"%Y%m%d_%H%M%S")"

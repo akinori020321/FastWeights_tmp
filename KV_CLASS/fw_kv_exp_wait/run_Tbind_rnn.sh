@@ -32,8 +32,8 @@ CLIP=${CLIP:-0.7}
 # Fast Weights パラメータ（使わない）
 # ==========================================
 LAMBDA=${LAMBDA:-0.05}
-ETA=${ETA:-0.}
-S_LIST=${S_LIST:-"1"} 
+ETA=${ETA:-0.0}
+S_LIST=${S_LIST:-"1"}
 
 # ==========================================
 # Sweep 対象
@@ -43,7 +43,7 @@ FW_LIST=${FW_LIST:-"0"}
 DELTA_WAIT=2
 SIGMA=0.00
 BETA=${BETA:-1.0}
-SEEDS=${SEEDS:-"0"}
+SEEDS=${SEEDS:-"3 4"}
 
 # ==========================================
 # 実行環境
@@ -54,7 +54,7 @@ PYTHON_BIN=${PYTHON_BIN:-python3}
 # ==========================================
 # 出力ディレクトリ
 # ==========================================
-OUT_DIR=${OUT_DIR:-"results_Tbind_rnn"}
+OUT_DIR=${OUT_DIR:-"results_Tbind_rnn_SEED"}
 
 if [[ -d "${OUT_DIR}" ]]; then
   BACKUP="${OUT_DIR}_backup_$(date +"%Y%m%d_%H%M%S")"

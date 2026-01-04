@@ -43,10 +43,12 @@ S_LIST=${S_LIST:-"1"}
 # ==========================================
 # Sweep 対象
 # ==========================================
-DELTA_WAIT_LIST=${DELTA_WAIT_LIST:-"0 2 4 6 8 10 12 15 18"}
+# DELTA_WAIT_LIST=${DELTA_WAIT_LIST:-"1"}
+DELTA_WAIT_LIST=${DELTA_WAIT_LIST:-"0 1 2 4 6 8 10 12 15 18"}
 SIGMA=${SIGMA:-0.00}
 BETA=${BETA:-1.0}
-SEEDS=${SEEDS:-"0"}
+# SEEDS=${SEEDS:-"0 1 2"}
+SEEDS=${SEEDS:-"3 4"}
 
 # ==========================================
 # 実行環境
@@ -57,7 +59,7 @@ PYTHON_BIN=${PYTHON_BIN:-python3}
 # ==========================================
 # 出力ディレクトリ（安全設計）
 # ==========================================
-OUT_DIR=${OUT_DIR:-"results_wait_fw"}
+OUT_DIR=${OUT_DIR:-"results_wait_fw_SEED"}
 
 if [[ -d "${OUT_DIR}" ]]; then
   BACKUP="${OUT_DIR}_backup_$(date +"%Y%m%d_%H%M%S")"

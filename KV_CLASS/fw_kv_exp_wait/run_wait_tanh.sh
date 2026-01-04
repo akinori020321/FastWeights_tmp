@@ -36,17 +36,19 @@ T_BIND=${T_BIND:-5}
 # ==========================================
 # Fast Weights パラメータ
 # ==========================================
-LAMBDA=${LAMBDA:-}
-ETA=${ETA:-}
-S_LIST=${S_LIST:-""}
+LAMBDA=${LAMBDA:-0.95}
+ETA=${ETA:-0.30}
+S_LIST=${S_LIST:-"1"}
 
 # ==========================================
 # Sweep 対象（σは固定）
 # ==========================================
-DELTA_WAIT_LIST=${DELTA_WAIT_LIST:-"0 2 4 6 8 10 12 15 18"}
+DELTA_WAIT_LIST=${DELTA_WAIT_LIST:-"1"}
+# DELTA_WAIT_LIST=${DELTA_WAIT_LIST:-"0 1 2 4 6 8 10 12 15 18"}
 SIGMA=${SIGMA:-0.00}
 BETA=${BETA:-1.0}
 SEEDS=${SEEDS:-"0"}
+# SEEDS=${SEEDS:-"1 2 3 4"}
 
 # ==========================================
 # 実行環境
@@ -57,7 +59,7 @@ PYTHON_BIN=${PYTHON_BIN:-python3}
 # ==========================================
 # 出力ディレクトリ（安全設計）
 # ==========================================
-OUT_DIR=${OUT_DIR:-"results_wait_tanh"}
+OUT_DIR=${OUT_DIR:-"results_wait1_tanh"}
 
 if [[ -d "${OUT_DIR}" ]]; then
   BACKUP="${OUT_DIR}_backup_$(date +"%Y%m%d_%H%M%S")"
@@ -94,9 +96,9 @@ echo "[INFO] Saved config → ${CONFIG_FILE}"
 # ==========================================
 # 実験ループ（Wait × seed）
 # ==========================================
-for S_FIXED in ${S_LIST}; do
-  for DELTA_WAIT in ${DELTA_WAIT_LIST}; do
-    for SEED in ${SEEDS}; do
+for SEED in ${SEEDS}; do
+  for S_FIXED in ${S_LIST}; do
+    for DELTA_WAIT in ${DELTA_WAIT_LIST}; do
 
       OUT_CSV="${OUT_DIR}/rnn_sigma${SIGMA}_wait${DELTA_WAIT}_S${S_FIXED}_seed${SEED}.csv"
 

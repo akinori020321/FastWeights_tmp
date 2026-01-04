@@ -33,9 +33,9 @@ CLIP=${CLIP:-0.7}
 # ==========================================
 # Fast Weights パラメータ
 # ==========================================
-LAMBDA=${LAMBDA:-}
-ETA=${ETA:-}
-S_LIST=${S_LIST:-""} 
+LAMBDA=${LAMBDA:-0.95}
+ETA=${ETA:-0.30}
+S_LIST=${S_LIST:-"1"} 
 
 # ==========================================
 # Sweep 対象
@@ -44,7 +44,7 @@ T_BIND_LIST=${T_BIND_LIST:-"2 4 6 8 10 12 15 18"}
 DELTA_WAIT=2                           
 SIGMA=0.00                                
 BETA=${BETA:-1.0}
-SEEDS=${SEEDS:-"0"}
+SEEDS=${SEEDS:-"1 2 3 4"}
 
 # ==========================================
 # 実行環境
@@ -93,9 +93,9 @@ echo "[INFO] Saved config → ${CONFIG_FILE}"
 # ==========================================
 # Sweep ループ（T_bind × seed）
 # ==========================================
-for S_FIXED in ${S_LIST}; do
-  for T_BIND in ${T_BIND_LIST}; do
-    for SEED in ${SEEDS}; do
+for SEED in ${SEEDS}; do
+  for S_FIXED in ${S_LIST}; do
+    for T_BIND in ${T_BIND_LIST}; do
 
       OUT_CSV="${OUT_DIR}/${CORE_TYPE}_T${T_BIND}_S${S_FIXED}_seed${SEED}.csv"
 
